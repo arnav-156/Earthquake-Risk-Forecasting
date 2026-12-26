@@ -12,7 +12,7 @@ import sys
 import pandas as pd
 
 from src.common import RESULTS, get_logger, load_config
-from src.evaluation.backtest import PRED, base_frame, rolling
+from src.evaluation.backtest import base_frame, rolling
 from src.evaluation.metrics import compare, score_table
 from src.features.build import build_table, get_cube
 from src.models.zoo import zoo
@@ -32,8 +32,7 @@ def main() -> None:
     pred = base_frame(cube, table, [year])
     for k, v in rolling(table, {n: z[n] for n in names}, [year]).items():
         pred[k] = v
-    PRED.mkdir(parents=True, exist_ok=True)
-    pred.to_parquet(PRED / "lockbox.parquet", index=False)
+    pred.to_parquet(RESULTS / "lockbox_predictions.parquet", index=False)
     s = score_table(pred, names)
     s["opened_utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     s.to_csv(out_file, index=False)

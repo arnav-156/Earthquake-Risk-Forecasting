@@ -8,3 +8,4 @@ reports/results/predictions/
 data/external/gear1_partial.npy
 logs/
 data/external/*.log
+.claude/
