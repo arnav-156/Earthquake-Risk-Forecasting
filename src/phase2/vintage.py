@@ -48,7 +48,7 @@ def deleted_events() -> pd.DataFrame:
     if not f.exists():
         parts = [pd.read_csv(io.StringIO(http_get("query", {"includedeleted": "only", "starttime": f"{y}-11-01", "endtime": f"{y}-12-31T23:59:59",
                                                           "minmagnitude": 5.5, "format": "csv"}))) for y in range(2017, 2025)]
-        pd.concat(parts)[["id", "time", "latitude", "longitude", "mag", "updated", "status"]].to_csv(f, index=False)
+        pd.concat(parts)[["id", "time", "latitude", "longitude", "mag", "updated", "status"]].to_csv(f, index=False, lineterminator="\n")
         note(f, query="includedeleted=only, M5.5+, Nov-Dec 2017-2024")
     d = pd.read_csv(f, parse_dates=["time", "updated"])
     return d.assign(visible_at_issue=d["updated"] > pd.to_datetime((d["time"].dt.year + 1).astype(str) + "-01-01", utc=True))

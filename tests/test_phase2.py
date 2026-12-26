@@ -21,12 +21,17 @@ V10   8.940 75 283   1.260  2  19 -10.190 15 110   9.560 202 30   93  18 60   88
 """
 
 
+TEXT = {".py", ".csv", ".json", ".yaml", ".md", ".txt", ".js", ".html", ".geojson", ""}
+
+
 def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Git may change line endings of text files on checkout, so those are compared with LF."""
+    data = path.read_bytes()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n") if path.suffix in TEXT else data).hexdigest()
 
 
 def test_phase1_files_are_unchanged():
-    """Covers the Phase 1 code, data, model, 2027 forecast, result tables and saved predictions."""
+    """The list was made from the contents of commit e98a1ab. It covers the Phase 1 code, data, model, 2027 forecast, result tables and saved predictions."""
     seen = 0
     for line in (ROOT / "configs" / "phase1_freeze.sha256").read_text().splitlines():
         want, name = line[:64], line[66:]

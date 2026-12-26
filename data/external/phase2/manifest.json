@@ -1,4 +1,10 @@
 {
+ "deleted_events.csv": {
+  "bytes": 403,
+  "query": "includedeleted=only, M5.5+, Nov-Dec 2017-2024",
+  "recorded_utc": "2026-12-26T16:11:20+00:00",
+  "sha256": "c13016bc93ad2d564af2d3da0fdf06b9d4f56a58ff9d0f8efbe954fa2e035c55"
+ },
  "gcmt.parquet": {
   "bytes": 2511929,
   "first": "1976-01-01 01:29:53.400000+00:00",
@@ -58,5 +64,16 @@
   "recorded_utc": "2026-12-26T15:44:09+00:00",
   "sha256": "facec450b0bcff943c11f6d7e41420ab5add75b72c35bfd09feeba5feaa14839",
   "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/jan76_dec25.ndk.gz"
+ },
+ "vintage_versions.parquet": {
+  "bytes": 369036,
+  "events": 1597,
+  "failed": [
+   "ci38457511: 500 Server Error: Internal Server Error for url: https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=ci38457511&format=geojson&includ"
+  ],
+  "recorded_utc": "2026-12-26T16:09:28+00:00",
+  "requested": 1599,
+  "sha256": "6e0e1c81470d78c9c32cb1c2421315dc510012bbc81f2655ed2d2fad770c5e50",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=...&includesuperseded=true"
  }
 }
