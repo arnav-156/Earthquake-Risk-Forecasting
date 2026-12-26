@@ -236,13 +236,43 @@ def slices() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def why() -> pd.DataFrame:
+    """Why so little? (a) how well the Phase 1 features predict strain in regions left out of the fit, (b) first-time cells with all 18 years pooled.
+
+    (b) was added after the test scores were seen, because 105 cells are few. It is exploratory, and its first years are retrospective.
+    """
+    import lightgbm as lgb
+    cube = get_cube(CFG)
+    t = make_table(cube, 2018, 2018)
+    t = t[t["gs_cover"] > 0].reset_index(drop=True)
+    block = (cube.grid.lat // 15).astype(int) * 100 + (cube.grid.lon // 15).astype(int)
+    fold = pd.factorize(block[t["cell"]])[0] % 5
+    rows = []
+    for col in ("gs_total", "gs_r250", "gs_mean", "gs_style"):
+        y = t[col].fillna(0).to_numpy(float) if col == "gs_style" else np.log(t[col].to_numpy(float) + 0.1)
+        for name, cols in (("all Phase 1 features", FEATURES), ("plate features only", ["pb_dist", "pb_speed", "pb_sub_dist", "area", "abs_lat"])):
+            hat = np.zeros(len(t))
+            for k in range(5):
+                m = lgb.train({"verbose": -1, "num_leaves": 16, "learning_rate": .05, "min_data_in_leaf": 20, "num_threads": 1, "seed": 0},
+                              lgb.Dataset(t.loc[fold != k, cols].to_numpy(), y[fold != k]), 200)
+                hat[fold == k] = m.predict(t.loc[fold == k, cols].to_numpy())
+            rows.append({"question": f"R2 of {col} from {name}", "value": 1 - ((y - hat) ** 2).sum() / ((y - y.mean()) ** 2).sum()})
+    p = pd.concat([load("dev")[0], load("test")[0]], ignore_index=True)
+    past = np.concatenate([cube.past(y)["n55"].sum(1) for y in (*YEARS["dev"], *TEST)])
+    for lab, m in (("first-time cells 2008-2025", past == 0), ("first-time cells 2015-2025", (past == 0) & (p["year"] >= 2015))):
+        q = p[m].reset_index(drop=True)
+        c = compare(q, "p1_strain", "p1", 2000)
+        rows.append({"question": f"gain of strain, {lab}", "value": c["igpc"], "lo": c["igpc_lo"], "hi": c["igpc_hi"], "n": q["y"].sum()})
+    return pd.DataFrame(rows)
+
+
 def labels_early(g: Grid) -> np.ndarray:
     c = load_iscgem()
     c = c[(c["time"].dt.year <= 1972) & (c["mag"] >= 5.5)]
     return np.bincount(g.index(c["latitude"], c["longitude"]), minlength=g.n) > 0
 
 
-STUDIES = {f.__name__: f for f in (seeds, heldout, labels, history, m7, mainshocks, slices)}
+STUDIES = {f.__name__: f for f in (seeds, heldout, labels, history, m7, mainshocks, slices, why)}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or STUDIES:

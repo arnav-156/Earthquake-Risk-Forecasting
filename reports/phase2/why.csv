@@ -1,0 +1,11 @@
+question,value,lo,hi,n
+R2 of gs_total from all Phase 1 features,0.7046849712845975,,,
+R2 of gs_total from plate features only,0.5732188391329514,,,
+R2 of gs_r250 from all Phase 1 features,0.7702314461694402,,,
+R2 of gs_r250 from plate features only,0.6509099674049201,,,
+R2 of gs_mean from all Phase 1 features,0.7467565657384074,,,
+R2 of gs_mean from plate features only,0.6820134198282926,,,
+R2 of gs_style from all Phase 1 features,0.4562156902757367,,,
+R2 of gs_style from plate features only,0.4444118596523252,,,
+"gain of strain, first-time cells 2008-2025",0.10683174930140664,0.01981282233049805,0.20191445510833814,251.0
+"gain of strain, first-time cells 2015-2025",0.1169874718691519,0.003585850266630913,0.241754794003518,142.0
