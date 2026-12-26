@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+data/cache/
+reports/results/predictions/
+*.log
+data/external/gear1_partial.npy
+logs/
+data/external/*.log

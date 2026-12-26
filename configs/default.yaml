@@ -1,0 +1,22 @@
+# Reference configuration. Every script reads this file; experiments override single keys.
+seed: 20260101
+
+catalog:
+  start_year: 1973        # first downloaded year (USGS PDE era begins 1973)
+  min_magnitude: 4.5      # broad catalog; the target uses target_magnitude
+  history_start: 1973     # first year features may look at
+
+target_magnitude: 5.5
+
+grid:
+  deg: 2.0
+  equal_area: false       # true = latitude bands with cos(lat)-scaled longitude width
+
+window:
+  anchor_month: 1         # 12-month windows start on the 1st of this month
+
+backtest:
+  first_target: 1990      # first year used as a training label
+  dev_years: [2008, 2017] # every modelling choice is made on these years only
+  test_years: [2018, 2025]
+  lockbox_year: 2026      # scored once, after all choices were frozen
