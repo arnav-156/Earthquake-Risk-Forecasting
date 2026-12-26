@@ -12,7 +12,7 @@
 | 2027 forecast | Done, `data/processed/forecast.csv` |
 | Interactive globe | Done, `frontend/index.html` |
 | Final report | Done, `reports/final_report.md` |
-| Published to GitHub | **No.** Commits are local until the owner approves |
+| Published to GitHub | Yes, 2026-12-26, branch `main` |
 
 ## To continue this work
 
