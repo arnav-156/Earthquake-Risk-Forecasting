@@ -1,0 +1,52 @@
+{
+ "gcmt.parquet": {
+  "bytes": 2511929,
+  "first": "1976-01-01 01:29:53.400000+00:00",
+  "last": "2026-08-31 18:05:23.700000+00:00",
+  "recorded_utc": "2026-12-26T15:44:12+00:00",
+  "rows": 71752,
+  "sha256": "4f6813e93226ba23ed6740f3f1fd4e51d95244a32470d30d7aee5bca96630e69",
+  "source": "jan76_dec25.ndk.gz + 2026 monthly files"
+ },
+ "gsrm_v2.1.parquet": {
+  "bytes": 2768555,
+  "licence": "CC BY-NC-SA 3.0",
+  "recorded_utc": "2026-12-26T15:43:25+00:00",
+  "rows": 145086,
+  "sha256": "66cbeaacae9221668b76844932c36f25e46e0ce55031eef05de17c72052795db",
+  "source": "GSRM_average_strain_v2.1.txt.Z"
+ },
+ "gsrm_v2.2.parquet": {
+  "bytes": 2802451,
+  "licence": "CC BY-NC-SA 3.0",
+  "recorded_utc": "2026-12-26T15:43:27+00:00",
+  "rows": 147447,
+  "sha256": "42b5aea793c715b158a66d056c3b7bd2d5f5f5c95f0fc6ee61ddb2eed278de48",
+  "source": "GSRM_average_strain_v2.2.txt.Z"
+ },
+ "raw/2026_monthly.ndk": {
+  "bytes": 691740,
+  "months": "jan-aug",
+  "recorded_utc": "2026-12-26T15:44:10+00:00",
+  "sha256": "6b2c1d0a78db107df8268376f854b00d2ee2e4ea90115bc9668ecc520700f8f4",
+  "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/NEW_MONTHLY/2026/"
+ },
+ "raw/GSRM_average_strain_v2.1.txt.Z": {
+  "bytes": 3917487,
+  "recorded_utc": "2026-12-26T15:43:23+00:00",
+  "sha256": "070a16e671a594f9b3ca22748ae26c0fa6fb4920bb46af85ceb15b94a05330b6",
+  "url": "https://geodesy.unr.edu/GSRM/GSRM_average_strain_v2.1.txt.Z"
+ },
+ "raw/GSRM_average_strain_v2.2.txt.Z": {
+  "bytes": 3967337,
+  "recorded_utc": "2026-12-26T15:43:25+00:00",
+  "sha256": "2ee5b73719fcb92dae615468ddb94cd7e49dd67d75356620a0c9a02d5c3a4994",
+  "url": "https://geodesy.unr.edu/GSRM/v2.2/GSRM_average_strain.txt.Z"
+ },
+ "raw/jan76_dec25.ndk.gz": {
+  "bytes": 8824182,
+  "recorded_utc": "2026-12-26T15:44:09+00:00",
+  "sha256": "facec450b0bcff943c11f6d7e41420ab5add75b72c35bfd09feeba5feaa14839",
+  "url": "https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/jan76_dec25.ndk.gz"
+ }
+}

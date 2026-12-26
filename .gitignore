@@ -9,3 +9,5 @@ data/external/gear1_partial.npy
 logs/
 data/external/*.log
 .claude/
+data/external/phase2/raw/
+reports/phase2/predictions/
