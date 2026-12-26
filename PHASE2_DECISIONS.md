@@ -61,3 +61,16 @@ Results: `reports/phase2/dev_scores.csv`. Rerunning Phase 1 gave its saved predi
   Taking the listed model avoids picking the luckiest of six.
 - The strongest *simple* candidate is `smooth_strain_linear`: smoothed seismicity plus strain in a logistic regression.
 - Nothing is changed after this point in response to test scores.
+
+## Decisions made during the work
+
+- A seventh strain feature, the maximum strain in the cell, was dropped before any model was fitted: rank correlation 0.98 with the mean.
+- All catalogs are rounded to 0.1 before the threshold is applied, because ComCat is.
+- Study `why` (can Phase 1 features predict strain; first-time cells pooled over 2008-2025) was added **after** the test scores were seen. It is exploratory.
+- The globe was not extended. The brief asks for it only if the new results are meaningful.
+
+## Verdict, and a departure from the rule
+
+Supported: H2 only. By the letter of the rule above that is B. **The reported verdict is C.** H2 compares with smoothed seismicity, which Phase 1
+beats by 0.147. Improving a weaker baseline without improving on Phase 1 is not an extension of Phase 1, so the rule was badly written on this
+point. The departure goes against the project, not in its favour, and is explained in section 19 of `reports/phase2_final_report.md`.

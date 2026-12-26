@@ -21,6 +21,12 @@ map; it hardly knows which years will be more active. Full account: [reports/fin
 
 ![2027 forecast](reports/figures/forecast_map.png)
 
+## Phase 2: does measured strain rate help?
+
+**No, not beyond this model.** GPS strain rate adds 0.006 nats per active cell, 95% interval -0.005 to 0.019. It is largely contained in plate boundaries and past seismicity.
+The results also hold on other magnitude scales and on the catalog as it stood at the time. A comparison forecast for 2027 is on file in [forecasts](forecasts/README.md).
+Full account: [reports/phase2_final_report.md](reports/phase2_final_report.md). The strain data are licensed for non-commercial use only; the final model does not use them.
+
 ## See the globe
 
 Open `frontend/index.html` in a browser. No server or network is needed.
