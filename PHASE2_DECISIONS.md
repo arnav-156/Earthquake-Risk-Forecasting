@@ -49,3 +49,15 @@ checks fails, or only H2-H4 supported. C: none supported. D: data prevent the te
 7. **The 2027 forecast is frozen.** Phase 2 never writes to `data/processed/forecast.csv`.
 8. **Not used:** Slab2 (published August 2018, inside the test period; Phase 1 already has distance to subduction zones),
    GEM active faults (first public releases about 2018-2019, same problem), deep learning (Phase 1 evidence is against it).
+
+## Choice on development years, written before Phase 2 read a test year
+
+Results: `reports/phase2/dev_scores.csv`. Rerunning Phase 1 gave its saved predictions exactly (difference 0).
+
+- Strain adds +0.061 to +0.074 nats to smoothed seismicity, but only +0.006 [-0.003, +0.018] to the Phase 1 model.
+- Strain can replace the plate-boundary features (`p1_noplate_strain` +0.009 against `p1_noplate` -0.007), so they carry much of the same information.
+- By the 0.5% rule no tree model is clearly better than Phase 1. The H1 comparison stays as listed. **Candidate for Phase 2: `p1_strain`.** It is
+  not the best row by a hair (`p1_noplate_strain`, `p1_strain_v22` and `p1_strain_early` are 0.001-0.003 nats higher), and those differences are noise.
+  Taking the listed model avoids picking the luckiest of six.
+- The strongest *simple* candidate is `smooth_strain_linear`: smoothed seismicity plus strain in a logistic regression.
+- Nothing is changed after this point in response to test scores.

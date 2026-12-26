@@ -24,6 +24,16 @@
   "sha256": "42b5aea793c715b158a66d056c3b7bd2d5f5f5c95f0fc6ee61ddb2eed278de48",
   "source": "GSRM_average_strain_v2.2.txt.Z"
  },
+ "iscgem.parquet": {
+  "bytes": 3129585,
+  "first": "1904-04-04 10:02:34.560000+00:00",
+  "last": "2021-12-31 16:56:12.900000+00:00",
+  "licence": "CC BY-SA 3.0",
+  "recorded_utc": "2026-12-26T15:49:20+00:00",
+  "rows": 74153,
+  "sha256": "4e47d6acf75ea7845b7f7be665770a3e73338db270e2e88cb044867a17a746c1",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?catalog=iscgem"
+ },
  "raw/2026_monthly.ndk": {
   "bytes": 691740,
   "months": "jan-aug",

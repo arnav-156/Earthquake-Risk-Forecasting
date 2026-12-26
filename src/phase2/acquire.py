@@ -126,17 +126,20 @@ def iscgem() -> None:
     out = P2 / "iscgem.parquet"
     if out.exists():
         return
-    spans = [(1900, 1949), (1950, 1972), (1973, 1989), (1990, 2003), (2004, 2012), (2013, 2022)]
+    spans = [(1900, 1949), (1950, 1972), *((y, y + 6) for y in range(1973, 2022, 7))]
     frames = []
-    for a, b in spans:
-        q = {"catalog": "iscgem", "starttime": f"{a}-01-01", "endtime": f"{b}-12-31T23:59:59", "orderby": "time-asc"}
-        n = int(http_get("count", {**q, "format": "text"}))
-        d = pd.read_csv(io.StringIO(http_get("query", {**q, "format": "csv"})))
-        if len(d) != n:
-            raise RuntimeError(f"ISC-GEM {a}-{b}: count {n}, received {len(d)}")
-        frames.append(d)
-        log.info("ISC-GEM %d-%d: %d", a, b, n)
-    df = pd.concat(frames, ignore_index=True)[["id", "time", "latitude", "longitude", "depth", "mag", "magType", "magError", "updated", "type"]]
+    for a, b in spans:  # one at a time, cached, because the service answers 503 under load
+        f = RAW2 / f"iscgem_{a}_{b}.csv"
+        if not f.exists():
+            q = {"catalog": "iscgem", "starttime": f"{a}-01-01", "endtime": f"{b}-12-31T23:59:59", "orderby": "time-asc"}
+            n = int(http_get("count", {**q, "format": "text"}, retries=8))
+            text = http_get("query", {**q, "format": "csv"}, retries=8)
+            if len(pd.read_csv(io.StringIO(text))) != n:
+                raise RuntimeError(f"ISC-GEM {a}-{b}: expected {n} events")
+            f.write_text(text, encoding="utf-8")
+        frames.append(pd.read_csv(f))
+        log.info("ISC-GEM %d-%d: %d", a, b, len(frames[-1]))
+    df = pd.concat(frames, ignore_index=True).drop_duplicates("id")[["id", "time", "latitude", "longitude", "depth", "mag", "magType", "magError", "updated", "type"]]
     df["time"] = pd.to_datetime(df["time"], format="ISO8601", utc=True)
     df.to_parquet(out, index=False)
     note(out, url=f"{API}/query?catalog=iscgem", rows=len(df), licence="CC BY-SA 3.0", first=str(df["time"].min()), last=str(df["time"].max()))
