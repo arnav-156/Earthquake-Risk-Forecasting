@@ -18,3 +18,7 @@ Each entry: choice, reason, what it rejects. All choices were made on 2008-2017 
 10. **No conversion between magnitude types.** Conversion relations add their own error. Recorded as a limitation.
 11. **No deep learning.** See `RESEARCH_LOG.md`, finding 2.
 12. **GEAR1 is a benchmark, never a feature** (leakage through its calibration period).
+13. **Final model: `residual`, frozen before any test year was read.** LightGBM (16 leaves, 150 rounds, learning rate 0.03)
+    starting from the smoothed-seismicity baseline. On development years its log loss is within 0.00003 of the best setting
+    tried, with the highest recall@5 and half the training cost. HGB and logistic regression are within about 0.5%, so the
+    choice of learner hardly matters. Grids: `reports/results/tune_*.csv`.

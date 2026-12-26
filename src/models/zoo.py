@@ -64,7 +64,7 @@ class LogRate:
 
 
 class Linear:
-    def __init__(self, cols: list[str] = FEATURES, C: float = 0.01, poisson: bool = False) -> None:
+    def __init__(self, cols: list[str] = FEATURES, C: float = 1.0, poisson: bool = False) -> None:
         self.cols, self.poisson = list(cols), poisson
         est = PoissonRegressor(alpha=1e-3, max_iter=500, solver="newton-cholesky") if poisson else LogisticRegression(C=C, max_iter=200, solver="newton-cholesky")
         self.m = make_pipeline(StandardScaler(), est)
@@ -108,7 +108,7 @@ class Residual:
 
     def __init__(self, base: str = "_ka_55", cols: list[str] = FEATURES, rounds: int = 150, seed: int = 0, **kw: Any) -> None:
         self.base, self.cols, self.rounds = LogRate(base), list(cols), rounds
-        self.params = {"objective": "binary", "learning_rate": 0.03, "num_leaves": 8, "min_data_in_leaf": 300,
+        self.params = {"objective": "binary", "learning_rate": 0.03, "num_leaves": 16, "min_data_in_leaf": 300,
                        "lambda_l2": 20.0, "feature_fraction": 0.5, "bagging_fraction": 0.7, "bagging_freq": 1,
                        "seed": seed, "deterministic": True, "force_row_wise": True, "verbose": -1,
                        "num_threads": THREADS, **kw}
@@ -140,7 +140,7 @@ class Blend:
 
 
 def hgb(seed: int = 0, cols: list[str] = FEATURES, **kw: Any) -> Tree:
-    p = {"max_iter": 100, "learning_rate": 0.08, "max_leaf_nodes": 8, "min_samples_leaf": 300,
+    p = {"max_iter": 100, "learning_rate": 0.08, "max_leaf_nodes": 16, "min_samples_leaf": 300,
          "l2_regularization": 20.0, "max_features": 0.5, "early_stopping": False, "random_state": seed} | kw
     return Tree(HistGradientBoostingClassifier(**p), cols)
 

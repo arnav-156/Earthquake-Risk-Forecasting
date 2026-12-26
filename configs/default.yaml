@@ -20,3 +20,5 @@ backtest:
   dev_years: [2008, 2017] # every modelling choice is made on these years only
   test_years: [2018, 2025]
   lockbox_year: 2026      # scored once, after all choices were frozen
+
+final_model: residual     # frozen on development years before any test year was read (see DECISIONS.md)
