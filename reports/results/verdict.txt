@@ -1,0 +1,1 @@
+Partly. Most of the skill is knowing where earthquakes have happened before. In 2018-2025 the final model found 82% of active cells in its top 5% of cells; a plain count of past earthquakes found 80%. Its probabilities are clearly better, but it does not tell which years will be more active.
