@@ -1,0 +1,67 @@
+{
+ "target": "at least one M5.5+ earthquake in ComCat in a 2.0 degree cell, 2027-01-01 to 2027-12-31 UTC",
+ "issued_utc": "2026-12-26T16:32:17+00:00",
+ "data_cutoff_utc": "2026-12-26 08:58:07.116000+00:00",
+ "commit": "41a6d1303c6ecc5979da03ba3dfbb722aff2470e",
+ "models": [
+  "p1",
+  "hist_freq",
+  "smooth",
+  "smooth_strain_linear",
+  "p1_strain"
+ ],
+ "train_years": [
+  1990,
+  2026
+ ],
+ "expected_active_cells": {
+  "p1": 273.87,
+  "hist_freq": 277.07,
+  "smooth": 278.92,
+  "smooth_strain_linear": 283.33,
+  "p1_strain": 274.69
+ },
+ "sha256": {
+  "catalog.parquet": "fe13a5665ad5ddbfbc36bb2a07e1a3a515b37d5e3d4a8b17b62938137b485ef5",
+  "gsrm_v2.1.parquet": "66cbeaacae9221668b76844932c36f25e46e0ce55031eef05de17c72052795db",
+  "features": "3d5eab3da63f1d8522a234ed9697e6561d519b930ccac5264146065484742a51",
+  "forecast.csv": "31deceaa1f61643ea6d81b06b45ee11a0f88245c05b8f16fc8a78846807ff89d",
+  "models.joblib": "1a1098f952325a68f3a75949f30a1174032aa00d503abb6e726be498306fb13a",
+  "map.png": "085761938f44417dc99dec00e65e3ff6c5760647f312f1790fefad6168269516"
+ },
+ "config": {
+  "seed": 20260101,
+  "catalog": {
+   "start_year": 1973,
+   "min_magnitude": 4.5,
+   "history_start": 1973
+  },
+  "target_magnitude": 5.5,
+  "grid": {
+   "deg": 2.0,
+   "equal_area": false
+  },
+  "window": {
+   "anchor_month": 1
+  },
+  "backtest": {
+   "first_target": 1990,
+   "dev_years": [
+    2008,
+    2017
+   ],
+   "test_years": [
+    2018,
+    2025
+   ],
+   "lockbox_year": 2026
+  },
+  "final_model": "residual"
+ },
+ "versions": {
+  "python": "3.13.5",
+  "lightgbm": "4.6.0",
+  "sklearn": "1.7.2",
+  "numpy": "2.3.4"
+ }
+}
