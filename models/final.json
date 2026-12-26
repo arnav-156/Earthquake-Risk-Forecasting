@@ -1,0 +1,42 @@
+{
+ "model": "residual",
+ "target": "at least one M5.5+ earthquake in a 2.0 degree cell in 12 months",
+ "train_years": [
+  1990,
+  2026
+ ],
+ "forecast_year": 2027,
+ "catalog_end": "2026-12-26 08:58:07.116000+00:00",
+ "config": {
+  "seed": 20260101,
+  "catalog": {
+   "start_year": 1973,
+   "min_magnitude": 4.5,
+   "history_start": 1973
+  },
+  "target_magnitude": 5.5,
+  "grid": {
+   "deg": 2.0,
+   "equal_area": false
+  },
+  "window": {
+   "anchor_month": 1
+  },
+  "backtest": {
+   "first_target": 1990,
+   "dev_years": [
+    2008,
+    2017
+   ],
+   "test_years": [
+    2018,
+    2025
+   ],
+   "lockbox_year": 2026
+  },
+  "final_model": "residual"
+ },
+ "python": "3.13.5",
+ "sklearn": "1.7.2",
+ "trained_utc": "2026-12-26T11:59:39+00:00"
+}
